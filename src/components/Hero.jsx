@@ -52,6 +52,14 @@ const Hero = () => {
               GitHub ↗
             </a>
           </div>
+          <div className="mt-4 flex flex-wrap gap-4">
+            <a href={LINKS.cvProcurement} download className="border border-secondary/60 hover:border-[#915EFF] text-white font-semibold py-3 px-5 rounded-xl">
+              ⬇ {t.cvProcurement}
+            </a>
+            <a href={LINKS.cvSoftware} download className="border border-secondary/60 hover:border-[#915EFF] text-white font-semibold py-3 px-5 rounded-xl">
+              ⬇ {t.cvSoftware}
+            </a>
+          </div>
         </div>
       </div>
       {show3d && (

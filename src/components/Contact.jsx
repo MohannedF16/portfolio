@@ -93,6 +93,14 @@ const Contact = () => {
         <a href={`mailto:${LINKS.email}`} className="text-white text-[18px] font-semibold hover:text-[#915EFF] break-all" dir="ltr">✉ {LINKS.email}</a>
         <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="text-white text-[18px] font-semibold hover:text-[#915EFF]">LinkedIn ↗</a>
         <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-white text-[18px] font-semibold hover:text-[#915EFF]">GitHub ↗</a>
+        <div className="flex flex-wrap gap-4">
+          <a href={LINKS.cvProcurement} download className="bg-[#915EFF] hover:bg-[#7c4dff] text-white font-bold py-3 px-5 rounded-xl">
+            ⬇ {t.cvProcurement}
+          </a>
+          <a href={LINKS.cvSoftware} download className="border border-[#915EFF] text-white font-bold py-3 px-5 rounded-xl">
+            ⬇ {t.cvSoftware}
+          </a>
+        </div>
         <p className="text-secondary text-[16px]">📍 {t.location}: {t.heroLocation}</p>
       </motion.div>
     </div>

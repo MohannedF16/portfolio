@@ -4,6 +4,8 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/mohanned-fathelrhman-9247b7240/",
   github: "https://github.com/MohannedF16",
   email: "mohanned.fathy1998@gmail.com",
+  cvProcurement: `${import.meta.env.BASE_URL}Mohanned-Fathelrhman-Procurement-CV.pdf`,
+  cvSoftware: `${import.meta.env.BASE_URL}Mohanned-Fathelrhman-Software-CV.pdf`,
 };
 
 const dict = {
@@ -19,6 +21,8 @@ const dict = {
     heroLocation: "Riyadh, Saudi Arabia",
     ctaProjects: "View projects",
     ctaContact: "Get in touch",
+    cvProcurement: "Download Procurement CV",
+    cvSoftware: "Download Software CV",
     aboutSub: "Introduction",
     aboutHead: "Overview.",
     aboutBody:
@@ -66,6 +70,8 @@ const dict = {
     heroLocation: "الرياض، السعودية",
     ctaProjects: "عرض المشاريع",
     ctaContact: "تواصل معي",
+    cvProcurement: "تحميل سيرة المشتريات",
+    cvSoftware: "تحميل سيرة البرمجيات",
     aboutSub: "مقدمة",
     aboutHead: "نظرة عامة.",
     aboutBody:
