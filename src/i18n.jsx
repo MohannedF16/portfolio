@@ -1,0 +1,136 @@
+import React, { createContext, useContext, useEffect, useState } from "react";
+
+export const LINKS = {
+  linkedin: "https://www.linkedin.com/in/mohanned-fathelrhman-9247b7240/",
+  github: "https://github.com/MohannedF16",
+  email: "mohanned.fathy1998@gmail.com",
+};
+
+const dict = {
+  en: {
+    title: "Mohannad Fathelrahman | Software Engineer, Procurement & ERP Specialist",
+    brandRole: "Software · Procurement · ERP",
+    nav: { about: "About", work: "Experience", projects: "Projects", contact: "Contact" },
+    heroHi: "Hi, I'm",
+    heroName: "Mohannad",
+    heroRole: "Software Engineer · Procurement Engineer · ERP Specialist",
+    heroSub:
+      "I build web applications and procurement systems — from Laravel and React products to Odoo workflows and quotation-comparison automation for contracting and fire-safety supply chains.",
+    heroLocation: "Riyadh, Saudi Arabia",
+    ctaProjects: "View projects",
+    ctaContact: "Get in touch",
+    aboutSub: "Introduction",
+    aboutHead: "Overview.",
+    aboutBody:
+      "I'm a software engineer (B.Sc., Sudan University of Science and Technology, 2022) with freelance and project-based development experience since 2019, and a procurement engineer with two years in Saudi contracting and fire-fighting / fire-alarm systems. As Purchase Manager and ERP Operations Developer, I ran the full procurement cycle — purchase requests, quotation comparison, negotiation, purchase orders and delivery follow-up — inside ERP systems. That dual background is my edge: I understand the business process first, then I build the software that serves it.",
+    expSub: "What I have done so far",
+    expHead: "Work Experience.",
+    techHead: "Tools & Technologies",
+    worksSub: "My work",
+    worksHead: "Projects.",
+    worksBody:
+      "Selected projects across procurement systems, ERP and web applications. Each one solves a real operational problem — comparing supplier quotations, managing medical training, or giving a company a credible online presence.",
+    caseStudy: "Case study",
+    viewProject: "View project",
+    contactSub: "Get in touch",
+    contactHead: "Contact.",
+    contactInfo: "Prefer email or LinkedIn? Reach me directly:",
+    location: "Location",
+    formName: "Your Name",
+    formNamePh: "What's your name?",
+    formEmail: "Your Email",
+    formEmailPh: "What's your email address?",
+    formMsg: "Your Message",
+    formMsgPh: "What do you want to say?",
+    send: "Send",
+    sending: "Sending...",
+    errName: "Please enter your full name.",
+    errEmail: "Please enter a valid email address.",
+    errMsg: "Your message must be at least 10 characters.",
+    errCaptcha: "Please verify that you are not a robot.",
+    sentOk: "Your message has been sent successfully! I will get back to you soon.",
+    sentErr: "Something went wrong while sending your message. Please try again later.",
+    footer: "Mohannad Fathelrahman — Software Engineer, Procurement Engineer & ERP Specialist, Riyadh.",
+    langBtn: "العربية",
+    menuAlt: "menu",
+  },
+  ar: {
+    title: "مهند فتح الرحمن | مهندس برمجيات ومشتريات ومتخصص أنظمة ERP",
+    brandRole: "برمجيات · مشتريات · ERP",
+    nav: { about: "نبذة", work: "الخبرة", projects: "المشاريع", contact: "تواصل" },
+    heroHi: "مرحبًا، أنا",
+    heroName: "مهند",
+    heroRole: "مهندس برمجيات · مهندس مشتريات · متخصص أنظمة ERP",
+    heroSub:
+      "أبني تطبيقات ويب وأنظمة مشتريات — من منتجات Laravel وReact إلى سير عمل Odoo وأتمتة مقارنة عروض الأسعار لسلاسل توريد المقاولات وأنظمة الحريق.",
+    heroLocation: "الرياض، السعودية",
+    ctaProjects: "عرض المشاريع",
+    ctaContact: "تواصل معي",
+    aboutSub: "مقدمة",
+    aboutHead: "نظرة عامة.",
+    aboutBody:
+      "أنا مهندس برمجيات (بكالوريوس، جامعة السودان للعلوم والتكنولوجيا، 2022) بخبرة تطوير حر ومشاريع منذ 2019، ومهندس مشتريات بخبرة سنتين في المقاولات السعودية وأنظمة مكافحة الحريق والإنذار. عملت مدير مشتريات ومطوّر عمليات ERP، وأدرت دورة المشتريات كاملة — طلبات الشراء ومقارنة العروض والتفاوض وأوامر الشراء ومتابعة التسليم — داخل أنظمة ERP. هذه الخلفية المزدوجة هي ميزتي: أفهم عملية العمل أولًا، ثم أبني البرمجيات التي تخدمها.",
+    expSub: "ما أنجزته حتى الآن",
+    expHead: "الخبرة العملية.",
+    techHead: "الأدوات والتقنيات",
+    worksSub: "أعمالي",
+    worksHead: "المشاريع.",
+    worksBody:
+      "مشاريع مختارة في أنظمة المشتريات وERP وتطبيقات الويب. كل مشروع يحل مشكلة تشغيلية حقيقية — مقارنة عروض الموردين، أو إدارة تدريب طبي، أو منح شركة حضورًا موثوقًا على الإنترنت.",
+    caseStudy: "دراسة حالة",
+    viewProject: "عرض المشروع",
+    contactSub: "تواصل",
+    contactHead: "اتصل بي.",
+    contactInfo: "تفضّل البريد أو LinkedIn؟ تواصل معي مباشرة:",
+    location: "الموقع",
+    formName: "الاسم",
+    formNamePh: "ما اسمك؟",
+    formEmail: "البريد الإلكتروني",
+    formEmailPh: "ما بريدك الإلكتروني؟",
+    formMsg: "رسالتك",
+    formMsgPh: "ماذا تريد أن تقول؟",
+    send: "إرسال",
+    sending: "جارٍ الإرسال...",
+    errName: "يرجى إدخال الاسم الكامل.",
+    errEmail: "يرجى إدخال بريد إلكتروني صحيح.",
+    errMsg: "يجب ألا تقل الرسالة عن 10 أحرف.",
+    errCaptcha: "يرجى التحقق من أنك لست روبوتًا.",
+    sentOk: "أُرسلت رسالتك بنجاح! سأرد عليك قريبًا.",
+    sentErr: "حدث خطأ أثناء الإرسال. حاول مرة أخرى لاحقًا.",
+    footer: "مهند فتح الرحمن — مهندس برمجيات ومشتريات ومتخصص أنظمة ERP، الرياض.",
+    langBtn: "English",
+    menuAlt: "القائمة",
+  },
+};
+
+const LangContext = createContext({ lang: "en", t: dict.en, toggle: () => {} });
+
+export const LanguageProvider = ({ children }) => {
+  const [lang, setLang] = useState(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "ar" || q === "en") return q;
+      return localStorage.getItem("portfolio-lang") || "en";
+    } catch {
+      return "en";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = dict[lang].title;
+    try {
+      localStorage.setItem("portfolio-lang", lang);
+    } catch {}
+  }, [lang]);
+
+  const toggle = () => setLang((l) => (l === "en" ? "ar" : "en"));
+  return (
+    <LangContext.Provider value={{ lang, t: dict[lang], toggle }}>
+      {children}
+    </LangContext.Provider>
+  );
+};
+
+export const useLang = () => useContext(LangContext);

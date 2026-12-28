@@ -1,27 +1,44 @@
-import { BrowserRouter } from "react-router-dom";
+import React, { Suspense, lazy } from "react";
+import { LanguageProvider, useLang } from "./i18n";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Tech from "./components/Tech";
 
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas } from "./components";
+const Experience = lazy(() => import("./components/Experience"));
+const Works = lazy(() => import("./components/Works"));
+const Contact = lazy(() => import("./components/Contact"));
 
-const App = () => {
+const Footer = () => {
+  const { t } = useLang();
   return (
-    <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-          <Navbar />
-          <Hero />
-        </div>
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <Feedbacks />
-        <div className='relative z-0'>
-          <Contact />
-          <StarsCanvas />
-        </div>
-      </div>
-    </BrowserRouter>
+    <footer className="py-8 text-center text-secondary text-[14px] border-t border-white/10">
+      {t.footer}
+    </footer>
   );
-}
+};
+
+const App = () => (
+  <LanguageProvider>
+    <div className="relative z-0 bg-primary">
+      <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
+        <Navbar />
+        <Hero />
+      </div>
+      <About />
+      <Suspense fallback={null}>
+        <Experience />
+      </Suspense>
+      <Tech />
+      <Suspense fallback={null}>
+        <Works />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Contact />
+      </Suspense>
+      <Footer />
+    </div>
+  </LanguageProvider>
+);
 
 export default App;
