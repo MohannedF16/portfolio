@@ -17,7 +17,7 @@ const dict = {
     heroName: "Mohannad",
     heroRole: "Software Engineer · Procurement Engineer · ERP Specialist",
     heroSub:
-      "I build web applications and procurement systems — from Laravel and React products to Odoo workflows and quotation-comparison automation for contracting and fire-safety supply chains.",
+      "I practise procurement myself — two years in Saudi contracting and fire-systems, running quotation comparison, negotiation and purchase orders in ERP — and I build the software for it: Laravel and React applications, Odoo workflows and quotation-comparison automation.",
     heroLocation: "Riyadh, Saudi Arabia",
     ctaProjects: "View projects",
     ctaContact: "Get in touch",
@@ -27,6 +27,10 @@ const dict = {
     aboutHead: "Overview.",
     aboutBody:
       "I'm a software engineer (B.Sc., Sudan University of Science and Technology, 2022) with freelance and project-based development experience since 2019, and a procurement engineer with two years in Saudi contracting and fire-fighting / fire-alarm systems. As Purchase Manager and ERP Operations Developer, I ran the full procurement cycle — purchase requests, quotation comparison, negotiation, purchase orders and delivery follow-up — inside ERP systems. That dual background is my edge: I understand the business process first, then I build the software that serves it.",
+    statYears: "Years in procurement & ERP",
+    statApps: "Web applications built",
+    statLangs: "Languages — Arabic & English",
+    statCvs: "CVs — procurement & software",
     expSub: "What I have done so far",
     expHead: "Work Experience.",
     techHead: "Tools & Technologies",
@@ -66,7 +70,7 @@ const dict = {
     heroName: "مهند",
     heroRole: "مهندس برمجيات · مهندس مشتريات · متخصص أنظمة ERP",
     heroSub:
-      "أبني تطبيقات ويب وأنظمة مشتريات — من منتجات Laravel وReact إلى سير عمل Odoo وأتمتة مقارنة عروض الأسعار لسلاسل توريد المقاولات وأنظمة الحريق.",
+      "أمارس المشتريات بنفسي — سنتان في المقاولات السعودية وأنظمة الحريق، أدير مقارنة العروض والتفاوض وأوامر الشراء داخل ERP — وأبني البرمجيات التي تخدمها: تطبيقات Laravel وReact وسير عمل Odoo وأتمتة مقارنة عروض الأسعار.",
     heroLocation: "الرياض، السعودية",
     ctaProjects: "عرض المشاريع",
     ctaContact: "تواصل معي",
@@ -76,6 +80,10 @@ const dict = {
     aboutHead: "نظرة عامة.",
     aboutBody:
       "أنا مهندس برمجيات (بكالوريوس، جامعة السودان للعلوم والتكنولوجيا، 2022) بخبرة تطوير حر ومشاريع منذ 2019، ومهندس مشتريات بخبرة سنتين في المقاولات السعودية وأنظمة مكافحة الحريق والإنذار. عملت مدير مشتريات ومطوّر عمليات ERP، وأدرت دورة المشتريات كاملة — طلبات الشراء ومقارنة العروض والتفاوض وأوامر الشراء ومتابعة التسليم — داخل أنظمة ERP. هذه الخلفية المزدوجة هي ميزتي: أفهم عملية العمل أولًا، ثم أبني البرمجيات التي تخدمها.",
+    statYears: "سنوات في المشتريات وERP",
+    statApps: "تطبيق ويب تم بناؤه",
+    statLangs: "لغتان — العربية والإنجليزية",
+    statCvs: "سيرتان — مشتريات وبرمجيات",
     expSub: "ما أنجزته حتى الآن",
     expHead: "الخبرة العملية.",
     techHead: "الأدوات والتقنيات",

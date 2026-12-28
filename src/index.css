@@ -34,19 +34,19 @@
 }
 
 .violet-gradient {
-  background: #804dee;
-  background: linear-gradient(-90deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
+  background: #e0b45c;
+  background: linear-gradient(-90deg, #e0b45c 0%, rgba(224, 180, 92, 0) 100%);
   background: -webkit-linear-gradient(
     -90deg,
-    #804dee 0%,
-    rgba(60, 51, 80, 0) 100%
+    #e0b45c 0%,
+    rgba(224, 180, 92, 0) 100%
   );
 }
 
 .green-pink-gradient {
-  background: "#00cea8";
-  background: linear-gradient(90.13deg, #00cea8 1.9%, #bf61ff 97.5%);
-  background: -webkit-linear-gradient(-90.13deg, #00cea8 1.9%, #bf61ff 97.5%);
+  background: "#38d6e8";
+  background: linear-gradient(90.13deg, #38d6e8 1.9%, #e0b45c 97.5%);
+  background: -webkit-linear-gradient(-90.13deg, #38d6e8 1.9%, #e0b45c 97.5%);
 }
 
 .orange-text-gradient {
@@ -204,3 +204,80 @@
 }
 
 html[dir="rtl"] * { font-family: "Tajawal", "Poppins", sans-serif; letter-spacing: 0; }
+
+/* --- Navy / gold / cyan identity + lightweight animation --- */
+.violet-gradient {
+  background: linear-gradient(-90deg, #e0b45c 0%, rgba(224, 180, 92, 0) 100%);
+}
+.green-pink-gradient {
+  background: linear-gradient(90.13deg, #38d6e8 1.9%, #e0b45c 97.5%);
+}
+.gold-text-gradient {
+  background: linear-gradient(to top, #c99a3f, #f0d08a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Animated grid + drifting glows behind the hero (CSS only, GPU-friendly) */
+.animated-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.animated-bg::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image:
+    linear-gradient(rgba(56, 214, 232, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 214, 232, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  animation: grid-drift 24s linear infinite;
+}
+.animated-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px 320px at 15% 20%, rgba(224, 180, 92, 0.16), transparent 65%),
+    radial-gradient(700px 380px at 85% 30%, rgba(56, 214, 232, 0.14), transparent 65%),
+    radial-gradient(500px 300px at 50% 90%, rgba(10, 60, 110, 0.35), transparent 70%);
+  animation: glow-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(56px, 56px, 0); }
+}
+@keyframes glow-breathe {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+/* Pointer-tracked glow on cards (vars set by TiltCard) */
+.glow-card {
+  position: relative;
+}
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(224, 180, 92, 0.18), rgba(56, 214, 232, 0.08) 45%, transparent 70%);
+}
+@media (pointer: fine) {
+  .glow-card:hover::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg::before,
+  .animated-bg::after { animation: none; }
+  * { scroll-behavior: auto !important; }
+}

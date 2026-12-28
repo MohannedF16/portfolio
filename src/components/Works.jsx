@@ -6,11 +6,12 @@ import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 import { useLang } from "../i18n";
+import TiltCard from "./TiltCard";
 
-const tagColors = ["blue-text-gradient", "green-text-gradient", "pink-text-gradient", "orange-text-gradient"];
+const tagColors = ["blue-text-gradient", "green-text-gradient", "gold-text-gradient", "orange-text-gradient"];
 
 const ProjectCard = ({ index, name, description, tags, image, source_code_link, lang, t }) => (
-  <motion.div variants={fadeIn("up", "spring", index * 0.15, 0.6)} className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full hover:-translate-y-1 transition-transform">
+  <TiltCard variants={fadeIn("up", "spring", index * 0.12, 0.6)} className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full border border-white/5">
     <div className="relative w-full h-[230px]">
       <img src={image} alt={name[lang]} loading="lazy" decoding="async" className="w-full h-full object-cover rounded-2xl" />
       {source_code_link ? (
@@ -18,7 +19,7 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
           <img src={github} alt="" loading="lazy" className="w-1/2 h-1/2 object-contain" />
         </a>
       ) : (
-        <span className="absolute top-3 end-3 bg-[#915EFF] text-white text-[12px] font-bold px-3 py-1 rounded-full">{t.caseStudy}</span>
+        <span className="absolute top-3 end-3 bg-[#e0b45c] text-[#04101f] text-[12px] font-bold px-3 py-1 rounded-full">{t.caseStudy}</span>
       )}
     </div>
     <div className="mt-5">
@@ -30,7 +31,7 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link, 
         <p key={tag} className={`text-[14px] ${tagColors[i % tagColors.length]}`}>#{tag}</p>
       ))}
     </div>
-  </motion.div>
+  </TiltCard>
 );
 
 const Works = () => {

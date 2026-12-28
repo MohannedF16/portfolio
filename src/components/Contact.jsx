@@ -90,14 +90,14 @@ const Contact = () => {
       </motion.div>
       <motion.div variants={slideIn("right", "tween", 0.2, 1)} className="xl:flex-1 bg-black-100 p-8 rounded-2xl flex flex-col gap-6 justify-center">
         <p className="text-secondary text-[17px]">{t.contactInfo}</p>
-        <a href={`mailto:${LINKS.email}`} className="text-white text-[18px] font-semibold hover:text-[#915EFF] break-all" dir="ltr">✉ {LINKS.email}</a>
-        <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="text-white text-[18px] font-semibold hover:text-[#915EFF]">LinkedIn ↗</a>
-        <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-white text-[18px] font-semibold hover:text-[#915EFF]">GitHub ↗</a>
+        <a href={`mailto:${LINKS.email}`} className="text-white text-[18px] font-semibold hover:text-[#e0b45c] break-all" dir="ltr">✉ {LINKS.email}</a>
+        <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="text-white text-[18px] font-semibold hover:text-[#e0b45c]">LinkedIn ↗</a>
+        <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-white text-[18px] font-semibold hover:text-[#e0b45c]">GitHub ↗</a>
         <div className="flex flex-wrap gap-4">
-          <a href={LINKS.cvProcurement} download className="bg-[#915EFF] hover:bg-[#7c4dff] text-white font-bold py-3 px-5 rounded-xl">
+          <a href={LINKS.cvProcurement} download className="bg-[#e0b45c] hover:bg-[#c99a3f] text-[#04101f] font-bold py-3 px-5 rounded-xl">
             ⬇ {t.cvProcurement}
           </a>
-          <a href={LINKS.cvSoftware} download className="border border-[#915EFF] text-white font-bold py-3 px-5 rounded-xl">
+          <a href={LINKS.cvSoftware} download className="border border-[#e0b45c] text-white font-bold py-3 px-5 rounded-xl">
             ⬇ {t.cvSoftware}
           </a>
         </div>

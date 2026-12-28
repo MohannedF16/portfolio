@@ -34,13 +34,13 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <button onClick={toggle} className="border border-[#915EFF] text-white rounded-lg px-3 py-1 text-[15px] font-semibold hover:bg-[#915EFF]/20">
+            <button onClick={toggle} className="border border-[#e0b45c] text-white rounded-lg px-3 py-1 text-[15px] font-semibold hover:bg-[#e0b45c]/20">
               {t.langBtn}
             </button>
           </li>
         </ul>
         <div className="sm:hidden flex flex-1 justify-end items-center gap-4">
-          <button onClick={toggle} className="border border-[#915EFF] text-white rounded-lg px-3 py-1 text-[14px] font-semibold">
+          <button onClick={toggle} className="border border-[#e0b45c] text-white rounded-lg px-3 py-1 text-[14px] font-semibold">
             {t.langBtn}
           </button>
           <img src={open ? close : menu} alt={t.menuAlt} className="w-[28px] h-[28px] object-contain cursor-pointer" onClick={() => setOpen(!open)} />
