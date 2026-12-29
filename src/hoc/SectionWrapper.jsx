@@ -15,7 +15,9 @@ import { staggerContainer } from "../utils/motion";
 //   3. timed re-checks after mount (lazy chunk mounting late, slow phones).
 // If IntersectionObserver is unavailable, content shows immediately.
 // Animation is preserved; it just can no longer leave content invisible.
-const StarWrapper = (Component, idName) =>
+// accent: a subtle tint from the navy/gold/cyan identity only — it colours
+// the section kicker and a faint background glow, never a new dominant hue.
+const StarWrapper = (Component, idName, accent = "#38d6e8") =>
   function HOC() {
     const ref = useRef(null);
     const [shown, setShown] = useState(false);
@@ -56,7 +58,8 @@ const StarWrapper = (Component, idName) =>
         variants={staggerContainer()}
         initial='hidden'
         animate={shown ? "show" : "hidden"}
-        className={`${styles.padding} max-w-7xl mx-auto relative z-0`}
+        style={{ "--section-accent": accent }}
+        className={`${styles.padding} max-w-7xl mx-auto relative z-0 section-accent`}
       >
         <span className='hash-span' id={idName}>
           &nbsp;

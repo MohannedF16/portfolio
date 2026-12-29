@@ -11,7 +11,7 @@ const Experience = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} text-center`}>{t.expSub}</p>
+        <p className={`${styles.sectionSubText} section-kicker text-center`}>{t.expSub}</p>
         <h2 className={`${styles.sectionHeadText} text-center`}>{t.expHead}</h2>
       </motion.div>
       <div className="mt-16 max-w-4xl mx-auto border-s-2 border-[#e0b45c]/40 ps-6 sm:ps-10 space-y-12">
@@ -42,4 +42,4 @@ const Experience = () => {
   );
 };
 
-export default SectionWrapper(Experience, "work");
+export default SectionWrapper(Experience, "work", "#e0b45c");

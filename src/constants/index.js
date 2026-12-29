@@ -66,20 +66,20 @@ const services = [
 ];
 
 const technologies = [
-  { name: "PHP / Laravel" },
-  { name: "Odoo ERP" },
-  { name: "PostgreSQL" },
-  { name: "MySQL" },
-  { name: "JavaScript", icon: javascript },
-  { name: "TypeScript", icon: typescript },
-  { name: "React JS", icon: reactjs },
-  { name: "Tailwind CSS", icon: tailwind },
-  { name: "Node JS", icon: nodejs },
-  { name: "HTML 5", icon: html },
-  { name: "CSS 3", icon: css },
-  { name: "Git", icon: git },
-  { name: "Docker", icon: docker },
-  { name: "Excel / MS Office" },
+  { name: "PHP / Laravel", use: { en: "My core backend: database-backed business apps, dashboards and APIs.", ar: "خلفيتي الأساسية: تطبيقات أعمال بقواعد بيانات ولوحات تحكم وواجهات API." } },
+  { name: "Odoo ERP", use: { en: "Purchase & inventory workflows, master data and ERP operations.", ar: "سير عمل المشتريات والمخزون والبيانات الأساسية وتشغيل ERP." } },
+  { name: "PostgreSQL", use: { en: "Relational design for procurement systems and reporting.", ar: "تصميم قواعد بيانات لأنظمة المشتريات والتقارير." } },
+  { name: "MySQL", use: { en: "The database behind most of my Laravel applications.", ar: "قاعدة البيانات خلف معظم تطبيقات Laravel التي بنيتها." } },
+  { name: "JavaScript", icon: javascript, use: { en: "Interactive interfaces and browser-side application logic.", ar: "واجهات تفاعلية ومنطق التطبيقات في المتصفح." } },
+  { name: "TypeScript", icon: typescript, use: { en: "Typed front ends and Next.js procurement tooling.", ar: "واجهات مكتوبة الأنواع وأدوات مشتريات بـNext.js." } },
+  { name: "React JS", icon: reactjs, use: { en: "Component-based UIs — including this portfolio.", ar: "واجهات بالمكونات — ومنها هذا البورتفوليو." } },
+  { name: "Tailwind CSS", icon: tailwind, use: { en: "Fast, consistent styling with RTL support.", ar: "تنسيق سريع ومتسق مع دعم العربية RTL." } },
+  { name: "Node JS", icon: nodejs, use: { en: "Tooling, build pipelines and diploma-project back ends.", ar: "أدوات وخطوط بناء وخلفيات مشاريع الدبلوم." } },
+  { name: "HTML 5", icon: html, use: { en: "Semantic, accessible page structure.", ar: "بنية صفحات دلالية وسهلة الوصول." } },
+  { name: "CSS 3", icon: css, use: { en: "Layout, animation and responsive design.", ar: "التخطيط والحركة والتصميم المتجاوب." } },
+  { name: "Git", icon: git, use: { en: "Version control and GitHub-based deployment.", ar: "إدارة الإصدارات والنشر عبر GitHub." } },
+  { name: "Docker", icon: docker, use: { en: "Containerised local environments and deployment basics.", ar: "بيئات محلية بالحاويات وأساسيات النشر." } },
+  { name: "Excel / MS Office", use: { en: "Weighted quotation comparison, trackers and procurement reports.", ar: "مقارنة العروض الموزونة والمتابعات وتقارير المشتريات." } },
 ];
 
 const experiences = [

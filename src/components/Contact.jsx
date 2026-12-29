@@ -61,7 +61,7 @@ const Contact = () => {
   return (
     <div className="xl:mt-12 flex xl:flex-row flex-col gap-10 overflow-hidden">
       <motion.div variants={slideIn("left", "tween", 0.2, 1)} className="flex-[0.75] bg-black-100 p-8 rounded-2xl">
-        <p className={styles.sectionSubText}>{t.contactSub}</p>
+        <p className={`${styles.sectionSubText} section-kicker`}>{t.contactSub}</p>
         <h3 className={styles.sectionHeadText}>{t.contactHead}</h3>
         {feedback.message && (
           <div className={`p-4 mt-6 rounded-lg flex justify-between items-start text-white ${feedback.type === "success" ? "bg-green-600" : "bg-red-600"}`}>
@@ -107,4 +107,4 @@ const Contact = () => {
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+export default SectionWrapper(Contact, "contact", "#38d6e8");

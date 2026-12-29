@@ -30,8 +30,20 @@ const ScrollProgress = () => {
 const Footer = () => {
   const { t } = useLang();
   return (
-    <footer className="py-8 text-center text-secondary text-[14px] border-t border-white/10">
-      {t.footer}
+    <footer className="relative overflow-hidden pt-14 pb-8 text-center border-t border-white/10">
+      <div className="hero-arc" aria-hidden="true" />
+      <p className="relative font-black leading-[1.05] text-[clamp(2rem,6vw,4rem)]">
+        <span className="text-white">{t.heroName} </span>
+        <span className="hero-surname">{t.heroSurname}</span>
+      </p>
+      <p className="relative mt-4 text-secondary text-[14px] px-6">{t.footer}</p>
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="relative glass-pill mt-6 rounded-full px-5 py-2 text-white text-[13px] font-semibold"
+      >
+        ↑ {t.backTop}
+      </button>
     </footer>
   );
 };

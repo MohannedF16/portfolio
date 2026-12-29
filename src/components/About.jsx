@@ -23,7 +23,7 @@ const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>{t.aboutSub}</p>
+        <p className={`${styles.sectionSubText} section-kicker`}>{t.aboutSub}</p>
         <h2 className={styles.sectionHeadText}>{t.aboutHead}</h2>
       </motion.div>
       <motion.p variants={fadeIn("", "", 0.1, 1)} className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]">
@@ -39,4 +39,4 @@ const About = () => {
   );
 };
 
-export default SectionWrapper(About, "about");
+export default SectionWrapper(About, "about", "#38d6e8");

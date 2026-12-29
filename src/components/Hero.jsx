@@ -5,6 +5,30 @@ import { useLang, LINKS } from "../i18n";
 
 const ComputersCanvas = lazy(() => import("./canvas/Computers"));
 
+
+// Live Riyadh clock (Asia/Riyadh), updates every second.
+const RiyadhClock = ({ label }) => {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Riyadh",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).format(now);
+  return (
+    <div className="glass-pill absolute bottom-6 end-4 sm:end-8 z-10 rounded-full px-4 py-2 flex items-center gap-2 text-[12px] sm:text-[13px]">
+      <span className="w-2 h-2 rounded-full bg-[#38d6e8]" aria-hidden="true" />
+      <span className="text-secondary font-medium">{label}</span>
+      <span dir="ltr" className="text-white font-semibold tabular-nums">{time}</span>
+    </div>
+  );
+};
+
 const Hero = () => {
   const { t } = useLang();
   const [show3d, setShow3d] = useState(false);
@@ -27,16 +51,21 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative w-full min-h-screen mx-auto">
+    <section className="relative w-full min-h-[980px] md:min-h-screen mx-auto overflow-hidden">
       <div className="animated-bg" aria-hidden="true" />
-      <div className={`absolute inset-0 top-[110px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 z-10 pointer-events-none`}>
+      <div className="hero-arc" aria-hidden="true" />
+      <div className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 z-10 pointer-events-none`}>
         <div className="flex flex-col justify-center items-center mt-5">
           <div className="w-5 h-5 rounded-full bg-[#e0b45c]" />
           <div className="w-1 sm:h-80 h-40 violet-gradient" />
         </div>
         <motion.div className="pointer-events-auto" variants={container} initial="hidden" animate="show">
-          <motion.h1 variants={item} className={`${styles.heroHeadText} text-white`}>
-            {t.heroHi} <span className="text-[#e0b45c]">{t.heroName}</span>
+          <motion.p variants={item} className="text-[#67e8f9] font-semibold tracking-wide text-[16px] sm:text-[18px]">
+            {t.heroHi}
+          </motion.p>
+          <motion.h1 variants={item} className="font-black leading-[0.98] tracking-tight text-[clamp(2.9rem,9vw,7.25rem)]">
+            <span className="block text-white">{t.heroName}</span>
+            <span className="block hero-surname">{t.heroSurname}</span>
           </motion.h1>
           <motion.p variants={item} className="mt-3 text-[#67e8f9] font-semibold lg:text-[26px] sm:text-[22px] text-[18px]">
             {t.heroRole}
@@ -76,8 +105,9 @@ const Hero = () => {
           </Suspense>
         </div>
       )}
-      <div className="absolute xs:bottom-10 bottom-10 w-full flex justify-center items-center z-10">
-        <a href="#about" aria-label="about">
+      <RiyadhClock label={t.clockCity} />
+      <div className="absolute xs:bottom-10 bottom-10 w-full hidden lg:flex justify-center items-center z-10 pointer-events-none">
+        <a href="#about" aria-label="about" className="pointer-events-auto">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div
               animate={reduce ? { y: 0 } : { y: [0, 24, 0] }}
